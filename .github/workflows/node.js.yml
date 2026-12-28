@@ -1,6 +1,7 @@
 name: Node.js CI
 
 env:
+  NPM_CONFIG_ALLOW_GIT: all
   PROTO_TELEMETRY: false
 
 on:

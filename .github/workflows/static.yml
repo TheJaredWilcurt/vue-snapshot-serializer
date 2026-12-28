@@ -2,6 +2,7 @@
 name: Deploy static content to Pages
 
 env:
+  NPM_CONFIG_ALLOW_GIT: all
   PROTO_TELEMETRY: false
 
 on:
