@@ -1,4 +1,5 @@
 /* eslint-disable import-x/no-extraneous-dependencies */
+
 import { resolve } from 'node:path';
 
 import pluginJs from '@eslint/js';
@@ -27,6 +28,7 @@ const config = [
     },
     // project specific rules/settings
     rules: {
+      'import-x/no-unused-modules': 'off',
       'vuejs-accessibility/label-has-for': [
         'error',
         {

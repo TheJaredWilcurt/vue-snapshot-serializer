@@ -10,18 +10,55 @@ import vueDevToolsAccessibility from 'vue-dev-tools-accessibility';
 const config = defineConfig({
   base: '/vue-snapshot-serializer',
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          cheerio: ['cheerio'],
-          htmlparser2: ['htmlparser2'],
-          lodash: ['lodash.xor'],
-          parse5: ['parse5'],
-          vue: ['vue'],
-          'vue-doxen': ['vue-doxen'],
-          'vue-options-api-constants-plugin': ['vue-options-api-constants-plugin'],
-          'vue3-snapshot-serializer': ['vue3-snapshot-serializer'],
-          zenscroll: ['zenscroll']
+        codeSplitting: {
+          groups: [
+            {
+              test: /node_modules\/cheerio/,
+              name: 'cheerio'
+            },
+            {
+              test: /node_modules\/htmlparser2/,
+              name: 'htmlparser2'
+            },
+            {
+              test: /node_modules\/parse5/,
+              name: 'parse5'
+            },
+            {
+              test: /node_modules\/lodash.xor/,
+              name: 'lodash'
+            },
+            {
+              test: /node_modules\/zenscroll/,
+              name: 'zenscroll'
+            },
+            {
+              test: /node_modules\/vue-options-api-constants-plugin/,
+              name: 'vue-options-api-constants-plugin'
+            },
+            {
+              test: /node_modules\/vue-doxen/,
+              name: 'vue-doxen'
+            },
+            {
+              test: /node_modules\/vue3-snapshot-serializer/,
+              name: 'vue3-snapshot-serializer'
+            },
+            {
+              test: /node_modules\/vue/,
+              name: 'vue'
+            },
+            {
+              test: /node_modules/,
+              name: 'vendors'
+            },
+            {
+              test: /index\.js/,
+              name: 'index'
+            }
+          ]
         }
       }
     },

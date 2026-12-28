@@ -295,19 +295,22 @@ export default {
   },
   computed: {
     whitespaceTags: function () {
-      return Array.from(new Set(this.whitespaceTagsList
-        .split(',')
-        .map((tag) => {
-          return tag
-            .replaceAll('[', '')
-            .replaceAll(']', '')
-            .replaceAll('"', '')
-            .replaceAll('\'', '')
-            .replaceAll('`', '')
-            .trim();
-        })
-        .filter(Boolean)
-      ));
+      return Array.from(
+        new Set(
+          this.whitespaceTagsList
+            .split(',')
+            .map((tag) => {
+              return tag
+                .replaceAll('[', '')
+                .replaceAll(']', '')
+                .replaceAll('"', '')
+                .replaceAll('\'', '')
+                .replaceAll('`', '')
+                .trim();
+            })
+            .filter(Boolean)
+        )
+      );
     },
     clearableAttributes: function () {
       return Array.from(new Set(this.vueSnapshots.attributesToClear
